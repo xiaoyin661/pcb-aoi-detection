@@ -11,8 +11,8 @@
 结果同时打印到屏幕、写成 Markdown 报告，可以直接当"数据集说明文档"用。
 
 用法（在项目根目录 D:\\graduation_design 下）：
-    .venv\\Scripts\\python.exe tools\\check_dataset.py 02_data\\raw\\PKU-Market-PCB
-    .venv\\Scripts\\python.exe tools\\check_dataset.py 02_data\\processed --report 02_data\\reports\\体检.md
+    .venv\\Scripts\\python.exe tools\\check_dataset.py data\\raw\\PKU-Market-PCB
+    .venv\\Scripts\\python.exe tools\\check_dataset.py data\\processed --report data\\reports\\体检.md
 """
 
 import argparse
@@ -290,7 +290,7 @@ def main():
     else:
         out("1. 没有阻塞项，可以直接训练。")
     out("2. 核对类别数 nc=%d 与 data.yaml 是否一致（本目录 data.yaml 若已存在，应可直接用于 ultralytics）。" % len(cls_count))
-    out("3. 训练命令示例：`python 03_training\\train_yolo11.py --config 03_training\\configs\\baseline.yaml --device cpu`")
+    out("3. 训练命令示例：`python training\\train_yolo11.py --config training\\configs\\baseline.yaml --device cpu`")
     out()
     if not (root / "data.yaml").exists():
         out("（本目录没有 data.yaml，可参考下面的模板新建）")

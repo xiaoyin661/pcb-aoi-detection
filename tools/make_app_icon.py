@@ -3,7 +3,7 @@
 """
 make_app_icon.py —— 生成桌面端软件图标
 
-输出 `04_system/assets/app.ico`（16/24/32/48/64/128/256 多尺寸）与同目录 `app.png`（512，用于文档）。
+输出 `app/assets/app.ico`（16/24/32/48/64/128/256 多尺寸）与同目录 `app.png`（512，用于文档）。
 
 设计：深蓝底（与界面 NAVY #1F3864 一致）+ 浅蓝走线 + 焊盘过孔 + 一个红色检测框，
 远看是"电路板 + 框选"，小到 16px 也能分辨。避免用汉字——16px 下必然糊成一团。
@@ -19,7 +19,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = ROOT / "04_system" / "assets"
+OUT_DIR = ROOT / "app" / "assets"
 
 NAVY = (31, 56, 100)
 NAVY_DARK = (24, 43, 78)

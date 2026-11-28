@@ -4,9 +4,9 @@
 main.py —— 程序入口
 
 用法：
-  python 04_system/src/main.py              正常启动界面
-  python 04_system/src/main.py --dry-run    只做启动自检，不开界面（服务器/无显示器上验证用）
-  python 04_system/src/main.py --self-test  建窗 + 填充示例数据 + 截图，用于检查版面
+  python app/src/main.py              正常启动界面
+  python app/src/main.py --dry-run    只做启动自检，不开界面（服务器/无显示器上验证用）
+  python app/src/main.py --self-test  建窗 + 填充示例数据 + 截图，用于检查版面
 """
 
 from __future__ import annotations
@@ -17,13 +17,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "04_system" / "src"
+SRC = ROOT / "app" / "src"
 for p in (str(SRC), str(ROOT)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
 # 必须在 import ultralytics 之前：否则它会往 C:\Users\<me>\AppData\Roaming 写 settings.json
-os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "03_training" / ".ultralytics"))
+os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "training" / ".ultralytics"))
 
 import config  # noqa: E402
 
@@ -79,7 +79,7 @@ def preflight() -> int:
     weights = config.default_weights()
     if weights is None:
         print("模型权重    : 没有找到（界面能起来，但检测按钮不可用）")
-        print("              期望位置：03_training/weights/baseline.pt")
+        print("              期望位置：training/weights/baseline.pt")
     else:
         print(f"模型权重    : {weights}  ({weights.stat().st_size / 1024 / 1024:.1f} MB)")
 
@@ -180,7 +180,7 @@ def install_excepthook() -> None:
     import time
     import traceback
 
-    log = ROOT / "04_system" / "results" / "crash.log"
+    log = ROOT / "app" / "results" / "crash.log"
 
     def hook(exc_type, exc, tb):  # noqa: ANN001
         text = "".join(traceback.format_exception(exc_type, exc, tb))
@@ -321,7 +321,7 @@ def main() -> int:
 
     if args.gui_batch:
         install_excepthook()
-        out = Path(args.out) if args.out else (ROOT / "04_system" / "results" / "ui_batch.png")
+        out = Path(args.out) if args.out else (ROOT / "app" / "results" / "ui_batch.png")
         return gui_batch_test(args.gui_batch, out)
 
     code = preflight()
@@ -336,7 +336,7 @@ def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("PCB AOI Inspection")
 
-    icon_path = ROOT / "04_system" / "assets" / "app.ico"
+    icon_path = ROOT / "app" / "assets" / "app.ico"
     if icon_path.is_file():
         from PyQt5.QtGui import QIcon
 
@@ -345,13 +345,13 @@ def main() -> int:
     if args.self_test:
         from ui.main_window import run_self_test
 
-        out = Path(args.out) if args.out else (ROOT / "04_system" / "results" / "ui_selftest.png")
+        out = Path(args.out) if args.out else (ROOT / "app" / "results" / "ui_selftest.png")
         return run_self_test(out)
 
     if args.stats_shot:
         from ui.main_window import run_stats_shot
 
-        out = Path(args.out) if args.out else (ROOT / "04_system" / "results" / "ui_stats.png")
+        out = Path(args.out) if args.out else (ROOT / "app" / "results" / "ui_stats.png")
         return run_stats_shot(out)
 
     from ui.main_window import MainWindow

@@ -377,8 +377,8 @@ def main(argv: list[str] | None = None) -> int:
     archive = shutil.make_archive(str(WORK / "logs_export"), "zip", str(project))
     print(f"日志已打包：{archive}")
     print("\n下载后在本地执行：")
-    print("  1) 解压到 03_training/logs/")
-    print("  2) 把各目录的 best.pt 复制成 03_training/weights/<实验名>.pt")
+    print("  1) 解压到 training/logs/")
+    print("  2) 把各目录的 best.pt 复制成 training/weights/<实验名>.pt")
     print("  3) python tools\\aggregate_experiments.py   # 生成汇总表与曲线图")
     return 0
 

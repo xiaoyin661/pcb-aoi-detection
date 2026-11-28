@@ -30,7 +30,7 @@ import numpy as np
 
 # 与 train_yolo11.py 保持一致：配置目录放到项目内，避免往用户 AppData 写文件被拒
 ROOT = Path(__file__).resolve().parents[3]
-os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "03_training" / ".ultralytics"))
+os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "training" / ".ultralytics"))
 
 from utils.imageio import imread  # noqa: E402  （需要在 src 目录在 sys.path 上时可用）
 

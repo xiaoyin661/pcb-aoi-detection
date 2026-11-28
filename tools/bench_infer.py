@@ -7,7 +7,7 @@
 
 用法：
     python tools/bench_infer.py
-    python tools/bench_infer.py --repeat 5 --weights 03_training/weights/baseline.pt
+    python tools/bench_infer.py --repeat 5 --weights training/weights/baseline.pt
 """
 
 from __future__ import annotations
@@ -20,8 +20,8 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "03_training" / ".ultralytics"))
-sys.path.insert(0, str(ROOT / "04_system" / "src"))
+os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "training" / ".ultralytics"))
+sys.path.insert(0, str(ROOT / "app" / "src"))
 
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
@@ -61,13 +61,13 @@ if __name__ == "__main__":
     args = ap.parse_args()
 
     weights = Path(args.weights) if args.weights else (
-        ROOT / "03_training" / "weights" / "yolo11n.pt")
+        ROOT / "training" / "weights" / "yolo11n.pt")
     det = Detector(weights, device="cpu", conf=0.25)
     det.load()
     print(f"权重: {weights}  设备: {det.device}  类别数: {len(det.class_names)}")
 
     samples = [
-        ("数据集图像 600x600", ROOT / "02_data" / "raw" / "VOC_PCB" / "JPEGImages"
+        ("数据集图像 600x600", ROOT / "data" / "raw" / "VOC_PCB" / "JPEGImages"
          / "light_01_missing_hole_01_1_600.jpg"),
         ("整板 1280x981", ROOT / "assets" / "medion_main_printed_circuit_board.jpg"),
     ]
@@ -86,7 +86,7 @@ if __name__ == "__main__":
         bench_image("模拟整板 2282x2248", big, args.repeat)
 
     # 批量吞吐：取 5 张数据集图像走完整 detect_path（含读图与绘制）
-    files = sorted((ROOT / "02_data" / "raw" / "VOC_PCB" / "JPEGImages").glob("*.jpg"))[:5]
+    files = sorted((ROOT / "data" / "raw" / "VOC_PCB" / "JPEGImages").glob("*.jpg"))[:5]
     if files:
         det.imgsz = 640
         t0 = time.perf_counter()

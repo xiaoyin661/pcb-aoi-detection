@@ -9,21 +9,21 @@ train_yolo11.py —— YOLO11 训练入口（带固定种子、断点续训、�
 
 用法：
   # 本地 CPU 冒烟测试（只证明流程通，指标没有意义，1 分钟级）
-  python 03_training/train_yolo11.py --config 03_training/configs/baseline.yaml --smoke
+  python training/train_yolo11.py --config training/configs/baseline.yaml --smoke
 
   # 云端 GPU 正式训练
-  python 03_training/train_yolo11.py --config 03_training/configs/baseline.yaml --device 0
+  python training/train_yolo11.py --config training/configs/baseline.yaml --device 0
 
   # 断点续训（中断后接着跑）
-  python 03_training/train_yolo11.py --config 03_training/configs/baseline.yaml --resume
+  python training/train_yolo11.py --config training/configs/baseline.yaml --resume
 
   # 命令行临时覆盖任意配置项
-  python 03_training/train_yolo11.py --config ... --set epochs=300 imgsz=1024
+  python training/train_yolo11.py --config ... --set epochs=300 imgsz=1024
 
 产物：
-  03_training/logs/<run_name>/           ultralytics 原始输出（results.csv、曲线、混淆矩阵）
-  03_training/weights/<run_name>.pt      best.pt 的副本，命名带实验名，便于系统直接加载
-  03_training/logs/<run_name>/summary.md 本次实验的参数与最终指标快照
+  training/logs/<run_name>/           ultralytics 原始输出（results.csv、曲线、混淆矩阵）
+  training/weights/<run_name>.pt      best.pt 的副本，命名带实验名，便于系统直接加载
+  training/logs/<run_name>/summary.md 本次实验的参数与最终指标快照
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # 必须在 import ultralytics 之前设置，否则会往 C:\Users\<me>\AppData\Roaming
 # 写 settings.json，在那台机器上会 Permission denied 并每次刷两条 ERROR
-os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "03_training" / ".ultralytics"))
+os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "training" / ".ultralytics"))
 
 # 允许在 yaml / --set 里出现、并原样交给 ultralytics 的可选参数
 PASS_THROUGH = (
@@ -192,7 +192,7 @@ def write_summary(log_dir: Path, cfg: dict, metrics: dict[str, str], best: Path 
     L: list[str] = []
     A = L.append
     A(f"# 实验快照：{cfg.get('run_name', 'run')}\n")
-    A("> 由 `03_training/train_yolo11.py` 自动生成\n")
+    A("> 由 `training/train_yolo11.py` 自动生成\n")
     A("## 配置\n")
     A("| 项 | 值 |")
     A("| --- | --- |")
@@ -221,7 +221,7 @@ def main() -> int:
     enable_utf8_console()
 
     ap = argparse.ArgumentParser(description="YOLO11 训练（可复现 + 结果归档）")
-    ap.add_argument("--config", required=True, help="配置文件路径，如 03_training/configs/baseline.yaml")
+    ap.add_argument("--config", required=True, help="配置文件路径，如 training/configs/baseline.yaml")
     ap.add_argument("--device", default="", help="覆盖配置里的 device，如 0 / cpu")
     ap.add_argument("--epochs", type=int, default=0, help="覆盖配置里的 epochs")
     ap.add_argument("--resume", action="store_true", help="断点续训")
@@ -230,7 +230,7 @@ def main() -> int:
     ap.add_argument("--set", nargs="*", default=[], metavar="K=V",
                     help="临时覆盖任意配置项，如 --set imgsz=1024 batch=8")
     ap.add_argument("--force-archive", action="store_true",
-                    help="允许用本次结果覆盖 03_training/weights/ 下同名权重")
+                    help="允许用本次结果覆盖 training/weights/ 下同名权重")
     args = ap.parse_args()
 
     cfg_path = resolve(args.config)
@@ -272,7 +272,7 @@ def main() -> int:
 
     from ultralytics import YOLO
 
-    project = resolve(cfg.get("project", "03_training/logs"))
+    project = resolve(cfg.get("project", "training/logs"))
     run_name = str(cfg.get("run_name", "run"))
     project.mkdir(parents=True, exist_ok=True)
 
@@ -328,7 +328,7 @@ def main() -> int:
         print("[跳过归档] --smoke 只验流程，不往 weights 目录写文件。")
         best = None
     if best is not None:
-        wdir = ROOT / "03_training" / "weights"
+        wdir = ROOT / "training" / "weights"
         wdir.mkdir(parents=True, exist_ok=True)
         target = wdir / f"{run_name}.pt"
         if target.exists() and not args.force_archive:

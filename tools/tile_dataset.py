@@ -18,10 +18,10 @@ tile_dataset.py  —  把高清大图切成 YOLO 训练用的小块（tiling / �
 
 用法：
     # 先估算，不写文件（数据一到就可以拿它回答"能切多少块"）
-    python tools/tile_dataset.py --src 02_data/processed/pku_yolo --dst 02_data/processed/pku_tiled --dry-run
+    python tools/tile_dataset.py --src data/processed/pku_yolo --dst data/processed/pku_tiled --dry-run
 
     # 正式切
-    python tools/tile_dataset.py --src 02_data/processed/pku_yolo --dst 02_data/processed/pku_tiled ^
+    python tools/tile_dataset.py --src data/processed/pku_yolo --dst data/processed/pku_tiled ^
         --tile 640 --overlap 0.2 --min-box-px 8 --neg-ratio 0.1
 
 输入目录结构（tools/voc2yolo.py 的输出）：

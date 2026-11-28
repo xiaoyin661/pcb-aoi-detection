@@ -1,6 +1,6 @@
 """用最终权重做一次错误分析，为论文 4.4.5/4.4.6 提供可引用的证据。
 
-输出 `03_training/logs/error_analysis.json`：
+输出 `training/logs/error_analysis.json`：
 - 每类 AP50 / AP50-95 / 实例数
 - 漏检（FN）按类别与目标尺寸分桶
 - 误检（FP）中「背景误检」与「类别互混」的占比
@@ -9,7 +9,7 @@
 
 跑法：
     python tools\\error_analysis.py
-    python tools\\error_analysis.py --weights 03_training/weights/baseline.pt --conf 0.25
+    python tools\\error_analysis.py --weights training/weights/baseline.pt --conf 0.25
 """
 
 from __future__ import annotations
@@ -27,9 +27,9 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_WEIGHTS = ROOT / "03_training" / "weights" / "baseline.pt"
-DEFAULT_DATA = ROOT / "02_data" / "processed" / "pku_yolo" / "data.yaml"
-DEFAULT_OUT = ROOT / "03_training" / "logs" / "error_analysis.json"
+DEFAULT_WEIGHTS = ROOT / "training" / "weights" / "baseline.pt"
+DEFAULT_DATA = ROOT / "data" / "processed" / "pku_yolo" / "data.yaml"
+DEFAULT_OUT = ROOT / "training" / "logs" / "error_analysis.json"
 
 SMALL_AREA = 32 * 32      # 与论文里「小目标」口径一致：边长的 1/20 以内视作小目标
 

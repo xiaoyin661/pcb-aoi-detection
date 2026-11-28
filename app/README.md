@@ -1,4 +1,4 @@
-# 印制电路板AOI检测系统（04_system）
+# 印制电路板AOI检测系统（app）
 
 基于 YOLO11 + PySide6 风格的 PyQt5 桌面端检测系统。纯软件，不涉及检测设备硬件。
 
@@ -7,7 +7,7 @@
 ## 一、目录结构
 
 ```
-04_system/
+app/
 ├─ src/
 │  ├─ main.py              入口：界面 / 自检 / 命令行批量检测 / 端到端自测
 │  ├─ config.py            全局配置（路径、默认阈值、类别中英文对照、配色）
@@ -38,25 +38,25 @@ cd pcb-aoi-detection
 
 ### 0. 双击快捷方式启动（推荐）
 
-桌面、项目根、`04_system/` 三处各有一个 `印制电路板AOI检测系统.lnk`，双击即开，不弹命令行窗口。快捷方式内部是 `.venv\Scripts\pythonw.exe 04_system\src\main.py`，工作目录固定为项目根，因此与从哪里双击无关。
+桌面、项目根、`app/` 三处各有一个 `印制电路板AOI检测系统.lnk`，双击即开，不弹命令行窗口。快捷方式内部是 `.venv\Scripts\pythonw.exe app\src\main.py`，工作目录固定为项目根，因此与从哪里双击无关。
 
 重建快捷方式与图标（换机器或挪动目录后跑一次）：
 
 ```powershell
-python tools\make_app_icon.py      # 生成 04_system/assets/app.ico
+python tools\make_app_icon.py      # 生成 app/assets/app.ico
 python tools\make_shortcut.ps1     # 重建 4 个快捷方式
 ```
 
 ### 1. 正常启动界面
 
 ```powershell
-python 04_system\src\main.py
+python app\src\main.py
 ```
 
 ### 2. 启动自检（不开界面，验证依赖与权重）
 
 ```powershell
-python 04_system\src\main.py --dry-run
+python app\src\main.py --dry-run
 ```
 
 会打印 Python / OpenCV / PyTorch / CUDA / Ultralytics / PyQt5 版本和权重路径。
@@ -65,10 +65,10 @@ python 04_system\src\main.py --dry-run
 ### 2.5 清空检测记录库（换模型后必做一次）
 
 ```powershell
-python 04_system\src\main.py --reset-db
+python app\src\main.py --reset-db
 ```
 
-`04_system/results/records.db` 里存着每次检测的批次与缺陷明细。
+`app/results/records.db` 里存着每次检测的批次与缺陷明细。
 **现在库里是拿 COCO 模型跑出来的测试数据（类别是 cell phone / tv 之类），
 真模型训好后一定要先清一次**，否则演示时点「结果统计」会翻出这些不属于本课题的类别。
 命令会打印清理前后的条数，可反复执行。
@@ -76,10 +76,10 @@ python 04_system\src\main.py --reset-db
 ### 3. 命令行批量检测（不开界面，适合服务器 / 自动化）
 
 ```powershell
-python 04_system\src\main.py --detect <图片或文件夹> --conf 0.25 --imgsz 640 --tiling auto
+python app\src\main.py --detect <图片或文件夹> --conf 0.25 --imgsz 640 --tiling auto
 ```
 
-会逐张打印 `文件名 | 处数 | 耗时 | [切片数] | 明细`，并把带框的结果图写到 `04_system/results/`。
+会逐张打印 `文件名 | 处数 | 耗时 | [切片数] | 明细`，并把带框的结果图写到 `app/results/`。
 加 `--no-save` 只看数字不落盘。
 
 `--tiling` 三个取值：
@@ -93,7 +93,7 @@ python 04_system\src\main.py --detect <图片或文件夹> --conf 0.25 --imgsz 6
 ### 4. 端到端自测（开真界面跑批量，截图并打印结果）
 
 ```powershell
-python 04_system\src\main.py --gui-batch assets --out 04_system\results\ui_batch.png
+python app\src\main.py --gui-batch assets --out app\results\ui_batch.png
 ```
 
 输出示例：
@@ -166,7 +166,7 @@ python 04_system\src\main.py --gui-batch assets --out 04_system\results\ui_batch
 想清空重来：
 
 ```powershell
-Remove-Item 04_system\results\records.db
+Remove-Item app\results\records.db
 ```
 
 ---
@@ -176,12 +176,12 @@ Remove-Item 04_system\results\records.db
 系统按 `config.candidates_weights()` 的优先级找权重：
 
 ```
-03_training/weights/baseline.pt   ← 首选
-03_training/weights/best.pt
-03_training/weights/yolo11n.pt    ← 目前只有这个（COCO 预训练）
+training/weights/baseline.pt   ← 首选
+training/weights/best.pt
+training/weights/yolo11n.pt    ← 目前只有这个（COCO 预训练）
 ```
 
-**训练出真模型后，把 `best.pt` 复制成 `03_training/weights/baseline.pt` 即可，不用改代码。**
+**训练出真模型后，把 `best.pt` 复制成 `training/weights/baseline.pt` 即可，不用改代码。**
 
 如果类别名变了，同步改 `config.py` 里的 `CLASS_CN`（英文 → 中文显示名）。
 
@@ -229,7 +229,7 @@ Error loading "...\torch\lib\c10.dll" or one of its dependencies.
 python tools\selftest_system.py
 
 # 界面版面（生成截图）
-python 04_system\src\main.py --self-test --out 04_system\results\ui_selftest.png
+python app\src\main.py --self-test --out app\results\ui_selftest.png
 ```
 
 改完代码先跑这两个，再跑 `--gui-batch`，最后再手动开界面点一遍。

@@ -2,8 +2,8 @@
 # 目的：55.5% 的框边长占比 < 5%（中位约 29 像素），提高输入分辨率能不能救小目标
 # 注意：batch 相应降到 8，否则显存不够；论文里要说明"同显存预算下"的比较
 run_name: b5_imgsz1024
-model: 03_training/weights/yolo11n.pt
-data: 02_data/processed/pku_yolo/data.yaml
+model: training/weights/yolo11n.pt
+data: data/processed/pku_yolo/data.yaml
 
 epochs: 60
 imgsz: 1024
@@ -18,4 +18,4 @@ amp: true
 cache: false
 optimizer: auto
 
-project: 03_training/logs
+project: training/logs

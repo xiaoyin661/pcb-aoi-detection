@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "04_system" / "src"
+SRC = ROOT / "app" / "src"
 for p in (str(SRC), str(ROOT)):
     if p not in sys.path:
         sys.path.insert(0, p)

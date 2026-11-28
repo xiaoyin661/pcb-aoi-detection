@@ -26,16 +26,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "04_system" / "src"
+SRC = ROOT / "app" / "src"
 for p in (str(SRC), str(SRC / "ui")):
     if p not in sys.path:
         sys.path.insert(0, p)
 
 # 与 main.py 同序：先 torch 再 PyQt5，否则 c10.dll 会初始化失败
-os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "03_training" / ".ultralytics"))
+os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "training" / ".ultralytics"))
 
 WORK = ROOT / "tools" / "_tmp" / "dragdrop_selftest"
-IMG_DIR = ROOT / "02_data" / "raw" / "VOC_PCB" / "JPEGImages"
+IMG_DIR = ROOT / "data" / "raw" / "VOC_PCB" / "JPEGImages"
 
 failures: list[str] = []
 checks = 0

@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLE = ROOT / "assets" / "medion_main_printed_circuit_board.jpg"
-OUT_DIR = ROOT / "04_system" / "results"
+OUT_DIR = ROOT / "app" / "results"
 FALLBACK_OUT = ROOT / "tools" / "_tmp" / "results"
 
 
@@ -30,7 +30,7 @@ def setup_ultralytics_home():
     在受限环境/权限异常时会报 [Errno 13] Permission denied，而且每次运行都报。
     指到项目内既不会再报错，也让配置跟着项目走。
     """
-    cfg = ROOT / "03_training" / ".ultralytics"
+    cfg = ROOT / "training" / ".ultralytics"
     try:
         cfg.mkdir(parents=True, exist_ok=True)
         os.environ["YOLO_CONFIG_DIR"] = str(cfg)
@@ -78,7 +78,7 @@ def _resolve_weights():
     GitHub 在国内经常几十 kB/s，自动下载会卡很久，所以先找本地副本。
     """
     candidates = [
-        ROOT / "03_training" / "weights" / "yolo11n.pt",
+        ROOT / "training" / "weights" / "yolo11n.pt",
         ROOT / "tools" / "_tmp" / "weights" / "yolo11n.pt",
         Path("yolo11n.pt"),
     ]

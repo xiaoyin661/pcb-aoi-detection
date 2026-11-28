@@ -8,11 +8,11 @@
 
 用法
 ----
-    python tools/eval_cross_dataset.py --weights 03_training/weights/baseline.pt \
-        --data 02_data/processed/deeppcb_yolo/data.yaml --out 02_data/reports/03_跨数据集泛化.md
+    python tools/eval_cross_dataset.py --weights training/weights/baseline.pt \
+        --data data/processed/deeppcb_yolo/data.yaml --out data/reports/03_跨数据集泛化.md
 
     # 和本数据集上的指标做对比（baseline 的汇总 csv 里就有 mAP50 / mAP50-95）
-    python tools/eval_cross_dataset.py ... --baseline-json 03_training/logs/experiment_summary.json
+    python tools/eval_cross_dataset.py ... --baseline-json training/logs/experiment_summary.json
 
 注意
 ----
@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "03_training" / ".ultralytics"))
+os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "training" / ".ultralytics"))
 
 CLASS_CN = {
     "missing_hole": "缺孔",
@@ -242,7 +242,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--split", default="val")
-    ap.add_argument("--out", default="02_data/reports/03_跨数据集泛化.md")
+    ap.add_argument("--out", default="data/reports/03_跨数据集泛化.md")
     ap.add_argument(
         "--baseline-json",
         default=None,
@@ -254,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
     data = Path(args.data)
     if not weights.is_file():
         print(f"[FATAL] 权重不存在：{weights}")
-        print("        先在云端训出 best.pt，拷到 03_training/weights/ 再跑本脚本。")
+        print("        先在云端训出 best.pt，拷到 training/weights/ 再跑本脚本。")
         return 2
     if not data.is_file():
         print(f"[FATAL] data.yaml 不存在：{data}")

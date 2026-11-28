@@ -17,7 +17,7 @@ which is what makes the table a *generalization* measurement.
 Usage:
     python tools\\deeppcb_crossval.py --convert          # 只转换数据
     python tools\\deeppcb_crossval.py --val              # 转换 + 评测
-    python tools\\deeppcb_crossval.py --val --weights 03_training\\weights\\baseline.pt
+    python tools\\deeppcb_crossval.py --val --weights training\\weights\\baseline.pt
 """
 
 from __future__ import annotations
@@ -29,9 +29,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "02_data" / "raw"
-OUT = ROOT / "02_data" / "processed" / "deeppcb_yolo"
-LOGS = ROOT / "03_training" / "logs"
+RAW = ROOT / "data" / "raw"
+OUT = ROOT / "data" / "processed" / "deeppcb_yolo"
+LOGS = ROOT / "training" / "logs"
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -219,10 +219,10 @@ def run_val(weights: Path, imgsz: int) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="DeepPCB 跨数据集零样本评测（表 4-9）")
-    ap.add_argument("--src", default="", help="DeepPCB 解压目录；留空则自动在 02_data/raw 下找")
+    ap.add_argument("--src", default="", help="DeepPCB 解压目录；留空则自动在 data/raw 下找")
     ap.add_argument("--convert", action="store_true")
     ap.add_argument("--val", action="store_true")
-    ap.add_argument("--weights", default=str(ROOT / "03_training" / "weights" / "baseline.pt"))
+    ap.add_argument("--weights", default=str(ROOT / "training" / "weights" / "baseline.pt"))
     ap.add_argument("--imgsz", type=int, default=640)
     args = ap.parse_args()
 

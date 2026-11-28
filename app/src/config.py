@@ -11,13 +11,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-# 04_system/src/config.py -> 项目根
+# app/src/config.py -> 项目根
 ROOT = Path(__file__).resolve().parents[2]
 
 # ---- 目录 ----
-DATA_DIR = ROOT / "02_data"
-TRAIN_DIR = ROOT / "03_training"
-SYSTEM_DIR = ROOT / "04_system"
+DATA_DIR = ROOT / "data"
+TRAIN_DIR = ROOT / "training"
+SYSTEM_DIR = ROOT / "app"
 RESULTS_DIR = SYSTEM_DIR / "results"
 DB_PATH = SYSTEM_DIR / "results" / "records.db"
 

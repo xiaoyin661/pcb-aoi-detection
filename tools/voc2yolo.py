@@ -15,7 +15,7 @@ voc2yolo.py —— 把原始标注统一成 YOLO11 可直接训练的 YOLO 目�
   yolo        已经是 YOLO txt（只重排 + 划分，不改坐标）
 
 用法:
-  python tools/voc2yolo.py --src 02_data/raw/PKU-Market-PCB --dst 02_data/processed/pku_yolo
+  python tools/voc2yolo.py --src data/raw/PKU-Market-PCB --dst data/processed/pku_yolo
   python tools/voc2yolo.py --src ... --dst ... --val-ratio 0.2 --seed 42 --dry-run
 
 只依赖标准库（PIL 可选，仅在 XML 缺 <size> 时用来读图像尺寸）。

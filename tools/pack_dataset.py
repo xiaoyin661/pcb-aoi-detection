@@ -10,7 +10,7 @@
    能立刻知道怎么用。
 
 用法：
-    python tools\\pack_dataset.py                     # 打包到 02_data/dist/
+    python tools\\pack_dataset.py                     # 打包到 data/dist/
     python tools\\pack_dataset.py --dry-run           # 只清点不打包
 """
 
@@ -24,8 +24,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SRC = ROOT / "02_data" / "processed" / "pku_yolo"
-DEFAULT_OUT = ROOT / "02_data" / "dist"
+DEFAULT_SRC = ROOT / "data" / "processed" / "pku_yolo"
+DEFAULT_OUT = ROOT / "data" / "dist"
 
 PLACEHOLDER = "__DATASET_ROOT__"
 
@@ -73,11 +73,11 @@ m.train(data="/kaggle/working/data.yaml", epochs=60, imgsz=640, batch=16,
          project="/kaggle/working/logs", name="baseline", save_period=10)
 ```
 
-四组实验见项目里的 `03_training/configs/`，云端可以直接用 `03_training/kaggle_kernel.py` 一次跑完。
+四组实验见项目里的 `training/configs/`，云端可以直接用 `training/kaggle_kernel.py` 一次跑完。
 
 ## 数量核对
 
-`02_data/reports/02_数据集版本卡.md` 里有完整口径：
+`data/reports/02_数据集版本卡.md` 里有完整口径：
 10668 张图像、21664 个标注框、691 个独立缺陷场景，train 9036 / val 1632。
 """
 
@@ -248,7 +248,7 @@ def main(argv: list[str] | None = None) -> int:
     print("下一步：")
     print(f"  1) Kaggle: Datasets -> New Dataset -> 上传 {zip_path.name}")
     print("  2) 记下挂载路径 /kaggle/input/<slug>，改 data.yaml 的 path（见包内 README_kaggle.md）")
-    print("  3) 或直接用 03_training/kaggle_kernel.py 一次跑完四组实验")
+    print("  3) 或直接用 training/kaggle_kernel.py 一次跑完四组实验")
     return 0
 
 

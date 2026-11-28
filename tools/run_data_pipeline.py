@@ -17,17 +17,17 @@ run_data_pipeline.py —— 数据工程流水线（一条命令从原始标注�
 
 用法：
     # 正式跑
-    python tools/run_data_pipeline.py --src 02_data/raw/PKU-Market-PCB
+    python tools/run_data_pipeline.py --src data/raw/PKU-Market-PCB
 
     # 先空跑，只检查输入结构对不对
-    python tools/run_data_pipeline.py --src 02_data/raw/PKU-Market-PCB --dry-run
+    python tools/run_data_pipeline.py --src data/raw/PKU-Market-PCB --dry-run
 
 产物：
-    02_data/processed/pku_yolo/          原始分辨率的 YOLO 数据集
-    02_data/processed/pku_yolo_tiled/    切块后的训练数据集
-    02_data/reports/01_原始体检.md
-    02_data/reports/02_切片体检.md
-    02_data/reports/03_数据集版本卡.md   ← 写论文与答辩直接引用
+    data/processed/pku_yolo/          原始分辨率的 YOLO 数据集
+    data/processed/pku_yolo_tiled/    切块后的训练数据集
+    data/reports/01_原始体检.md
+    data/reports/02_切片体检.md
+    data/reports/03_数据集版本卡.md   ← 写论文与答辩直接引用
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
-DATA = ROOT / "02_data"
+DATA = ROOT / "data"
 PROCESSED = DATA / "processed"
 REPORTS = DATA / "reports"
 
@@ -195,7 +195,7 @@ def write_version_card(path: Path, args, raw: Path, yolo: dict, tiled: dict,
             A(f"⚠️ 切片样本量 {tiled['rows']} < 10000。可调大 `--overlap`（如 0.35）"
               "或调小 `--min-box-px` 重跑，**不要用复制粘贴凑数**。")
         A("")
-        A("下一步：把 `pku_yolo_tiled` 打包上传云端，按 `03_training/云端训练指南.md` 跑基线。")
+        A("下一步：把 `pku_yolo_tiled` 打包上传云端，按 `training/云端训练指南.md` 跑基线。")
     else:
         A("## 七、状态\n")
         A("⚠️ 流水线未完整跑通，请查看上面的失败阶段。")
@@ -292,10 +292,10 @@ def prepare_source(raw: Path, want_extract: bool) -> Path | None:
 
     print("\n[FATAL] 原始目录不存在，也没找到可解压的压缩包。")
     print(f"        期望路径：{raw}")
-    print("        本课题用的是 PKU-Market-PCB（HRIPCB），下载地址与提取码见 02_data/README.md。")
-    print("        下完把压缩包放到 02_data/raw/ 下，然后二选一：")
-    print("          A. 自己解压，再跑：python tools/run_data_pipeline.py --src 02_data/raw/PKU-Market-PCB")
-    print("          B. 不解压，加参数：python tools/run_data_pipeline.py --src 02_data/raw/VOC_PCB --extract")
+    print("        本课题用的是 PKU-Market-PCB（HRIPCB），下载地址与提取码见 data/README.md。")
+    print("        下完把压缩包放到 data/raw/ 下，然后二选一：")
+    print("          A. 自己解压，再跑：python tools/run_data_pipeline.py --src data/raw/PKU-Market-PCB")
+    print("          B. 不解压，加参数：python tools/run_data_pipeline.py --src data/raw/VOC_PCB --extract")
     return None
 
 
@@ -317,7 +317,7 @@ def main() -> int:
     ap.add_argument("--keep-rotations", action="store_true",
                     help="切片时保留旋转副本（默认跳过，避免近重复块）")
     ap.add_argument("--out-root", default=str(DATA),
-                    help="产物根目录，默认 02_data（其下建 processed/ 与 reports/）")
+                    help="产物根目录，默认 data（其下建 processed/ 与 reports/）")
     ap.add_argument("--extract", action="store_true",
                     help="若 --src 不存在但同目录有 *.zip，校验完整后自动解压")
     args = ap.parse_args()

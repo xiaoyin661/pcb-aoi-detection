@@ -1,8 +1,8 @@
 # B6 对比实验：模型规模 yolo11n vs yolo11s（唯一变量是模型）
 # 目的：回答"为什么不用更大的模型"—— 参数量/精度/推理耗时的取舍
 run_name: b6_yolo11s
-model: 03_training/weights/yolo11s.pt
-data: 02_data/processed/pku_yolo/data.yaml
+model: training/weights/yolo11s.pt
+data: data/processed/pku_yolo/data.yaml
 
 epochs: 60
 imgsz: 640
@@ -17,4 +17,4 @@ amp: true
 cache: false
 optimizer: auto
 
-project: 03_training/logs
+project: training/logs

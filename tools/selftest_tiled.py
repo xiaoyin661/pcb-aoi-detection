@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "04_system" / "src"
+SRC = ROOT / "app" / "src"
 for p in (str(SRC), str(ROOT)):
     if p not in sys.path:
         sys.path.insert(0, p)
@@ -146,11 +146,11 @@ def test_merge() -> None:
 def test_should_tile() -> None:
     from core.detector import Detector
 
-    d = Detector(weights=ROOT / "03_training" / "weights" / "yolo11n.pt", imgsz=640)
+    d = Detector(weights=ROOT / "training" / "weights" / "yolo11n.pt", imgsz=640)
     check(d.should_tile(2282, 2248) is True, "2282x2248 的大图应切片")
     check(d.should_tile(640, 480) is False, "640x480 的小图不应切片")
 
-    d2 = Detector(weights=ROOT / "03_training" / "weights" / "yolo11n.pt",
+    d2 = Detector(weights=ROOT / "training" / "weights" / "yolo11n.pt",
                   imgsz=640, enable_tiling=False)
     check(d2.should_tile(2282, 2248) is False, "关掉切片后大图也不切片")
 
@@ -163,7 +163,7 @@ def test_real_model() -> str:
     img_path = ROOT / "assets" / "medion_main_printed_circuit_board.jpg"
     if not img_path.is_file():
         return "跳过（找不到测试图片）"
-    weights = ROOT / "03_training" / "weights" / "yolo11n.pt"
+    weights = ROOT / "training" / "weights" / "yolo11n.pt"
     if not weights.is_file():
         return "跳过（找不到权重）"
 

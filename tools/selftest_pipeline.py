@@ -129,7 +129,7 @@ def test_dry_run() -> None:
         capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=str(ROOT))
     check(proc2.returncode == 2, f"目录不存在应返回 2，实际 {proc2.returncode}")
     # 断言"可照着做"的指引，而不是硬编码某个目录名
-    check("PKU-Market-PCB" in proc2.stdout and "02_data/README.md" in proc2.stdout,
+    check("PKU-Market-PCB" in proc2.stdout and "data/README.md" in proc2.stdout,
           "目录不存在时没给出下载指引（应提到数据集名与 README）")
     check("--extract" in proc2.stdout, "目录不存在时没提示 --extract 这条便捷路径")
 
