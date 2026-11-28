@@ -1,0 +1,20 @@
+# B3 基线实验：YOLO11n + 真实 PKU-Market-PCB（10668 张）+ imgsz 640
+# 这是后面所有对比实验的参照组，参数不要轻易改
+run_name: baseline
+model: 03_training/weights/yolo11n.pt
+data: 02_data/processed/pku_yolo/data.yaml
+
+epochs: 60
+imgsz: 640
+batch: 16
+device: 0
+workers: 8
+patience: 15
+
+seed: 42
+deterministic: true
+amp: true
+cache: false
+optimizer: auto
+
+project: 03_training/logs

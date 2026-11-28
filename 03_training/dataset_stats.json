@@ -1,0 +1,58 @@
+{
+  "classes": [
+    "missing_hole",
+    "mouse_bite",
+    "open_circuit",
+    "short",
+    "spur",
+    "spurious_copper"
+  ],
+  "source": "PKU PCB defect dataset",
+  "splits": {
+    "train": {
+      "images": 9036,
+      "boxes": 18328,
+      "per_class": {
+        "missing_hole": 2868,
+        "mouse_bite": 3172,
+        "open_circuit": 2884,
+        "short": 2940,
+        "spur": 3348,
+        "spurious_copper": 3116
+      }
+    },
+    "val": {
+      "images": 1632,
+      "boxes": 3336,
+      "per_class": {
+        "missing_hole": 744,
+        "mouse_bite": 512,
+        "open_circuit": 664,
+        "short": 568,
+        "spur": 288,
+        "spurious_copper": 560
+      }
+    }
+  },
+  "total": {
+    "images": 10668,
+    "boxes": 21664,
+    "per_class": {
+      "missing_hole": 3612,
+      "mouse_bite": 3684,
+      "open_circuit": 3548,
+      "short": 3508,
+      "spur": 3636,
+      "spurious_copper": 3676
+    },
+    "per_class_pct": {
+      "missing_hole": 16.7,
+      "mouse_bite": 17.0,
+      "open_circuit": 16.4,
+      "short": 16.2,
+      "spur": 16.8,
+      "spurious_copper": 17.0
+    }
+  },
+  "scenes": 691
+}

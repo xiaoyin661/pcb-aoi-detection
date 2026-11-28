@@ -1,0 +1,32 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime outputs & databases
+04_system/results/*
+!04_system/results/.gitkeep
+tools/_tmp/
+runs/
+*.db
+*.log
+*.lnk
+
+# Datasets & heavy intermediate weights
+02_data/raw/
+02_data/processed/
+02_data/dist/
+03_training/weights/*
+!03_training/weights/baseline.pt
+03_training/logs/
+03_training/logs_local/
+03_training/kaggle_out/
+03_training/.ultralytics/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

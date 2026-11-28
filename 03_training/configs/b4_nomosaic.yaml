@@ -1,0 +1,25 @@
+# B4 对比实验：关闭 Mosaic 增强（唯一变量是 mosaic=0.0）
+# 目的：这批图已经是"缺陷居中裁剪"图，Mosaic 把 4 张图拼成一张会破坏
+#       "缺陷在图中央"这个分布特征，反而可能拉低指标 —— 用实验证明这一点
+run_name: b4_nomosaic
+model: 03_training/weights/yolo11n.pt
+data: 02_data/processed/pku_yolo/data.yaml
+
+epochs: 60
+imgsz: 640
+batch: 16
+device: 0
+workers: 8
+patience: 15
+
+seed: 42
+deterministic: true
+amp: true
+cache: false
+optimizer: auto
+
+# 唯一变量
+mosaic: 0.0
+close_mosaic: 0
+
+project: 03_training/logs
